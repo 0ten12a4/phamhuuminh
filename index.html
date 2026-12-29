@@ -76,6 +76,15 @@
     .code{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:700;margin:0!important}
     .video-note{margin-top:16px;padding:22px 28px;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
     .video-note p{margin:0;color:var(--muted);line-height:1.7;max-width:640px}
+    #clubs .section-title{font-size:clamp(24px,3.6vw,42px);line-height:1.2;text-wrap:balance}
+    .clubs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+    .club{grid-column:span 2;display:flex;flex-direction:column;gap:20px;min-height:unset;padding:18px 18px 24px}
+    .club:nth-child(-n+2){grid-column:span 3;flex-direction:row;align-items:center;padding:20px}
+    .club-media{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(8,11,22,.55)}
+    .club-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+    .club:nth-child(-n+2) .club-media{flex:0 0 42%}
+    .club:nth-child(-n+2) .club-media img{aspect-ratio:1}
+    .tile p.club-tag{font-size:12px;line-height:1.5;color:var(--blue);font-weight:700;margin:0 0 6px}
     .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
     .about-main,.about-side{padding:30px;border-radius:var(--radius)}
     .about-main{min-height:300px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(100,157,225,.17),rgba(255,255,255,.035))}
@@ -95,7 +104,8 @@
     .shine:after{content:"";position:absolute;top:-80%;left:-60%;width:35%;height:260%;transform:translateX(0) rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);animation:sweep 7s ease-in-out infinite;pointer-events:none;will-change:transform}
     @keyframes sweep{0%,65%{transform:translateX(0) rotate(25deg)}100%{transform:translateX(520%) rotate(25deg)}}
     @media(max-width:800px){.grid.three{grid-template-columns:1fr}.tile.hobby{min-height:unset}.hero{grid-template-columns:1fr;padding:80px 0 55px;gap:55px}.profile-wrap{max-width:400px;margin:auto;width:100%}.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr}.navlinks{display:none;position:absolute;top:58px;left:0;right:0;padding:12px;border:1px solid var(--line);border-radius:22px;background:rgba(13,18,33,.97);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.menu{display:block;margin-right:8px}}
-    @media(max-width:560px){h2.section-title{font-size:clamp(20px,6.2vw,32px)}.unis{grid-template-columns:1fr}.uni{padding:20px}.video-note{padding:20px}.wrap{width:min(100% - 30px,1120px)}.nav{width:calc(100% - 20px)}h1{letter-spacing:-2.5px}.lead{font-size:16px}.grid{grid-template-columns:1fr}.tile{min-height:unset}.floating-tag{font-size:10px}.tag-a{left:0}.tag-b{right:0}section{padding:58px 0}.about-main,.about-side{padding:24px}}
+    @media(max-width:1000px){.clubs{grid-template-columns:repeat(2,minmax(0,1fr))}.club,.club:nth-child(-n+2){grid-column:span 1;flex-direction:column;align-items:stretch;padding:18px 18px 24px}.club:nth-child(-n+2) .club-media{flex:none}.club:nth-child(-n+2) .club-media img{aspect-ratio:4/3}.club:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.club:last-child .club-media{flex:0 0 42%}}
+    @media(max-width:560px){.clubs{grid-template-columns:minmax(0,1fr)}.club:last-child{flex-direction:column;align-items:stretch}.club:last-child .club-media{flex:none}h2.section-title{font-size:clamp(20px,6.2vw,32px)}.unis{grid-template-columns:1fr}.uni{padding:20px}.video-note{padding:20px}.wrap{width:min(100% - 30px,1120px)}.nav{width:calc(100% - 20px)}h1{letter-spacing:-2.5px}.lead{font-size:16px}.grid{grid-template-columns:1fr}.tile{min-height:unset}.floating-tag{font-size:10px}.tag-a{left:0}.tag-b{right:0}section{padding:58px 0}.about-main,.about-side{padding:24px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -104,7 +114,7 @@
   <nav class="nav">
     <a class="brand" href="#home">MY<span>SPACE.</span></a>
     <div class="navlinks" id="navlinks">
-      <a href="#about">Về mình</a><a href="#benefits">Giá trị</a><a href="#hobbies">Sở thích</a><a href="#dreams">Đại học</a><a href="#contact">Kết nối</a>
+      <a href="#about">Về mình</a><a href="#benefits">Giá trị</a><a href="#hobbies">Sở thích</a><a href="#dreams">Đại học</a><a href="#clubs">Câu lạc bộ</a><a href="#contact">Kết nối</a>
     </div>
     <button class="menu" id="menuBtn" aria-label="Mở menu">☰</button>
   </nav>
@@ -170,6 +180,32 @@
       <div class="video-note glass reveal">
         <p>Dưới đây là một video ngắn giới thiệu về Trường Đại học Y Hà Nội trên nền tảng youtube:</p>
         <a class="btn primary" href="https://youtu.be/lzxS0T97-gg?si=xng9wKPIW71EJUL7" target="_blank" rel="noopener">Xem video ↗</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="clubs">
+      <div class="section-head reveal"><div class="kicker">05 / SCHOOL CLUBS</div><h2 class="section-title">Một số câu lạc bộ thú vị của Trường THPT Hòn Gai</h2></div>
+      <div class="clubs">
+        <article class="tile club glass reveal">
+          <div class="club-media"><img src="assets/images/clubs/badmentor.webp" alt="Ảnh đại diện Badmentors – BMC vẽ chú mèo cầm vợt cầu lông" width="828" height="828" loading="lazy" decoding="async"></div>
+          <div><p class="club-tag">Cầu lông</p><h3>Badmentors – BMC</h3><p>Một cây vợt, một quả cầu và vài người bạn là đủ cho một buổi chiều vui. Badmentors – BMC là câu lạc bộ cầu lông, nơi các bạn thích môn này có thể cùng ra sân. Bạn được vận động, luyện sự nhanh nhẹn, giữ bình tĩnh trong từng pha cầu và quen thêm bạn mới.</p></div>
+        </article>
+        <article class="tile club glass reveal">
+          <div class="club-media"><img src="assets/images/clubs/thanhnien.webp" alt="Logo Đội Thanh niên xung kích Trường THPT Hòn Gai với bàn tay cầm cờ đỏ sao vàng" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <div><p class="club-tag">Hoạt động thanh niên xung kích</p><h3>Đội Thanh niên xung kích</h3><p>Đây là đội dành cho những bạn không ngại bắt tay vào việc chung. Tham gia các hoạt động thanh niên xung kích, bạn sẽ học cách chia việc, xử lý tình huống và làm đến nơi đến chốn cùng cả nhóm. Đôi khi hơi mệt một chút, nhưng đổi lại là sự trưởng thành và cảm giác mình có ích.</p></div>
+        </article>
+        <article class="tile club glass reveal">
+          <div class="club-media"><img src="assets/images/clubs/symphony.webp" alt="Ảnh tập thể Đội Hát và Nhạc cụ Trường THPT Hòn Gai" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <div><p class="club-tag">Ca hát và chơi nhạc cụ</p><h3>Đội Hát và Nhạc cụ</h3><p>Hay ngân nga một mình hoặc có cây đàn để ở góc phòng? Mang niềm vui ấy đến Đội Hát và Nhạc cụ nhé. Các bạn ở đây gặp nhau qua ca hát và chơi nhạc cụ. Tập cùng nhau giúp bạn giữ nhịp tốt hơn, mạnh dạn hơn và cân bằng lại sau những giờ học căng.</p></div>
+        </article>
+        <article class="tile club glass reveal">
+          <div class="club-media"><img src="assets/images/clubs/radio.webp" alt="Logo Hòn Gai Radio với chữ nâu trên đám mây trắng nền hồng" width="1200" height="1200" loading="lazy" decoding="async"></div>
+          <div><p class="club-tag">Phát thanh, sáng tạo nội dung âm thanh</p><h3>Hòn Gai Radio</h3><p>Không cần lên hình, chỉ cần giọng nói và một câu chuyện muốn kể. Hòn Gai Radio xoay quanh phát thanh và sáng tạo nội dung âm thanh. Bạn có thể tập viết lời dẫn, luyện cách nói rõ ràng, truyền cảm, làm quen với việc hoàn thiện một sản phẩm âm thanh và tự tin hơn khi giao tiếp.</p></div>
+        </article>
+        <article class="tile club glass reveal">
+          <div class="club-media"><img src="assets/images/clubs/sage.webp" alt="Ảnh đại diện SAGE Club vẽ người đội mũ cưỡi ngựa dưới bầu trời cam" width="960" height="960" loading="lazy" decoding="async"></div>
+          <div><p class="club-tag">Giới tính và nâng cao nhận thức về giới</p><h3>SAGE Club</h3><p>Giới tính là chuyện gần gũi nhưng không phải lúc nào cũng dễ hỏi. SAGE Club quan tâm đến chủ đề này và việc nâng cao nhận thức về giới. Đây là dịp để bạn có thêm hiểu biết, trao đổi cởi mở, biết đặt mình vào vị trí người khác và cư xử tôn trọng hơn mỗi ngày.</p></div>
+        </article>
       </div>
     </section>
 
